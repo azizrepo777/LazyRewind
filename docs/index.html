@@ -1,90 +1,64 @@
 <!doctype html>
-<html lang="en">
-  <meta charset="utf-8" /><meta
-    name="viewport"
-    content="width=device-width, initial-scale=1"
-  /><title>LazyRewind • Draft recovery</title>
-  <style>
-    body {
-      background: #10222b;
-      color: #fff8ed;
-      font: 18px/1.6 system-ui;
-      margin: 5% auto;
-      padding: 0 6%;
-      max-width: 960px;
-    }
-    header {
-      display: flex;
-      justify-content: space-between;
-      border-bottom: 1px solid #496069;
-      padding-bottom: 20px;
-    }
-    a,
-    b {
-      color: #ffb481;
-    }
-    h1 {
-      font-size: clamp(42px, 7vw, 82px);
-      line-height: 1;
-      letter-spacing: -0.05em;
-    }
-    p {
-      max-width: 640px;
-    }
-    img {
-      width: 100%;
-      border-radius: 16px;
-      margin: 24px 0;
-    }
-    details {
-      padding: 18px 0;
-      border-top: 1px solid #496069;
-    }
-    summary {
-      cursor: pointer;
-      font-weight: bold;
-    }
-    pre {
-      white-space: pre-wrap;
-      font: inherit;
-    }
-  </style>
-  <header><strong>◀◀ LazyRewind</strong><a href="#privacy">Privacy</a></header>
-  <h1>Lost a paragraph?<br /><b>Get it back.</b></h1>
-  <p>
-    LazyRewind saves draft versions on sites you enable. Find an earlier answer
-    in Time Machine, preview the difference and restore one field while keeping
-    the rest of your work.
-  </p>
-  <b>V1 desktop beta · Store links coming soon</b>
-  <img
-    src="cover.png"
-    alt="LazyRewind preview and field recovery on a sample form"
-  />
-  <details>
-    <summary>What can I try?</summary>
-    <p>
-      Enable capture on a test form and type a fictional answer. Reload, open
-      History, select your draft and choose Restore field. Try a second version
-      and compare the two.
-    </p>
-  </details>
-  <details>
-    <summary>What are the limits?</summary>
-    <p>
-      Only previously saved edits in supported fields can be recovered. Complex
-      editors may not work. History holds up to 20 pages. Clear old pages to
-      make room. Avoid sensitive or shared sites.
-    </p>
-  </details>
-  <h2 id="privacy">Privacy & storage</h2>
-  <pre>
-Capture starts off. The action uses activeTab to identify the current site. Scripting and a requested host grant allow capture after refresh. Chrome grants host patterns across ports. The separate IndexedDB allowlist requires an exact origin. Incognito is disabled. The storage permission carries a random policy-change signal. Alarms schedule hourly cleanup.
-
-The profile holds origins, SHA-256 page digests, and last-write times in plaintext. Field IDs, metadata fingerprints, edit text, order and individual timestamps are encrypted using per-origin AES-GCM keys in the same profile. Profile access can expose all drafts. Digests can be guessed. No telemetry, external AI, account, export, sync or application server. A website can observe text placed in its fields.
-
-Use only non-sensitive test drafts. Filters are fallible. Avoid shared accounts, private sites, passwords, health, financial or login information. Pause stops saving. Privacy &amp; storage can delete one origin or all history and disable saving. Separately revoke site access in browser extension settings. Deletion does not guarantee forensic erasure or removal from profile backups.
-
-Versions expire after one, three or seven days (selected in Tools) on read and during hourly cleanup while the browser runs. Up to 100 revisions per exact URL, 20 page records per profile, 16,000 UTF-16 units per draft. A full page budget blocks new pages. Passphrase locking remains planned. </pre>
-  <footer>LazyRewind by lazy.dev</footer>
-</html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LazyRewind — Recover lost drafts</title>
+<meta name="description" content="Preview and restore earlier versions of web form drafts on sites you choose. Try LazyRewind in a local demo.">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:32px;--hot:#ff6836;--paper:#f7f4eb;--ink:#161716}body{margin:0;background:var(--ink);color:var(--paper);font:17px/1.55 Arial,sans-serif}a{color:inherit;text-underline-offset:4px}button,textarea{font:inherit}button,a{cursor:pointer}button{color:inherit;background:none;border:0}a:hover,button:hover{opacity:.78}nav,footer,.row,.brand,.btn{display:flex;align-items:center;gap:22px}nav,footer{justify-content:space-between;padding:24px 0}nav{border-bottom:1px solid #ffffff25}nav a,.btn,.brand{text-decoration:none;font-size:15px;font-weight:600}.brand{gap:9px;font-size:22px;letter-spacing:-1px}.brand i{background:var(--hot);width:34px;height:34px;border-radius:10px;display:grid;place-items:center}.brand i:before{content:'';width:21px;height:16px;background:white;clip-path:polygon(0 50%,49% 0,49% 49%,100% 0,100% 100%,49% 51%,49% 100%)}
+.wrap{width:min(1140px,89%);margin:auto}.btn{display:inline-flex;gap:12px;padding:14px 22px;background:var(--hot);color:#151515;border-radius:30px;justify-content:center}nav .btn{background:var(--paper);padding:10px 18px}.hero,.split{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:4%;padding:86px 0}.hero{min-height:610px;padding:54px 0}.art{width:100%;overflow:visible}h1,h2,h3,p{margin:0 0 22px}h1,h2{font-size:clamp(50px,6.55vw,91px);line-height:.99;letter-spacing:-.067em}em{color:var(--hot);font-family:Georgia,serif;font-weight:400;letter-spacing:-.06em}h2{font-size:clamp(38px,4.3vw,64px)}h3{letter-spacing:-.04em;font-size:24px}p{max-width:47ch;color:#c6c6c0}.hero p{font-size:19px;max-width:41ch;margin:26px 0 32px}.tag,small{font: bold 12px/1.5 monospace;letter-spacing:1.4px;text-transform:uppercase}.tag{display:block;color:var(--hot);margin-bottom:21px}.play{display:flex;align-items:center;gap:9px;padding:8px 0;font-weight:bold;font-size:15px}.play span{border:1px solid #aaa;border-radius:50%;width:33px;height:33px;display:grid;place-items:center;font-size:12px}.light{background:var(--paper);color:var(--ink)}.light p{color:#565751}.light .tag{color:#a63810}.section{padding:84px 0}.box{background:white;border:1px solid #d4d2ca;border-radius:20px;padding:27px;box-shadow:0 14px 0 #dedbd2}.box .row{justify-content:space-between;gap:6px}.box small{color:#77675d}textarea{display:block;width:100%;border:1px solid #ccc;background:#faf9f5;border-radius:10px;padding:15px;min-height:140px;resize:vertical;margin:10px 0 18px;color:#202121}.dark{background:#191a19;color:white}.muted{font-size:14px;margin:16px 0 0}.steps{padding-left:22px}.steps li{padding:6px}.steps li::marker{color:#ae431c;font-weight:bold}details,.store{border-top:1px solid #8886;padding:21px 0}summary{cursor:pointer;font-weight:bold}details p{margin:16px 0 0;max-width:74ch}.store{display:flex;justify-content:space-between;align-items:center;gap:10px}.store span{font-size:14px;color:#65645f}.store a{font-weight:bold}.store strong{font-size:22px;letter-spacing:-.6px}footer{flex-wrap:wrap;font-size:14px}dialog{background:#151615;color:white;border:1px solid #666;border-radius:16px;padding:10px;width:min(94vw,480px)}dialog::backdrop{background:#000c}video{width:100%;max-height:76vh;display:block}dialog form{text-align:right}.float{animation:float 5s ease-in-out infinite}@keyframes float{50%{transform:translateY(-9px)}}#status{min-height:42px}#preview{white-space:pre-wrap;overflow-wrap:anywhere;max-height:200px;overflow:auto;background:#fff0d9;padding:14px;border-radius:8px;margin:14px 0}.fine{font-size:14px}section+section{border-top:1px solid #8884}
+@media(max-width:820px){nav .row{display:none}.hero,.split{grid-template-columns:1fr;gap:30px;padding:50px 0}.hero{min-height:auto}.art{max-width:455px;justify-self:center}.section{padding:52px 0}.row{gap:14px;flex-wrap:wrap}.hero p{font-size:17px}.box{padding:18px}.brand{font-size:19px}.btn{font-size:14px;padding:13px 17px}.play{font-size:14px}.store strong{font-size:18px}nav{padding:17px 0}.hero h1{font-size:clamp(48px,11vw,78px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+</style>
+<body id="top"><header class="wrap"><nav><a class="brand" href="#top"><i></i>LazyRewind</a><div class="row"><a href="#demo">Try it</a><a href="#privacy">Privacy</a><a href="#faq">FAQ</a><a href="https://github.com/azizrepo777/LazyRewind">GitHub ↗</a></div><a class="btn" href="#install">Get the beta ↓</a></nav>
+<div class="hero"><div><span class="tag">● &nbsp; Desktop extension &nbsp; / &nbsp; V1 Beta</span><h1>Lost a draft?<br><em>Rewind it.</em></h1><p>Bring back the paragraph you lost without changing the rest of your form. LazyRewind saves drafts locally on sites you choose.</p>
+<div class="row"><a class="btn" href="#demo">Try the demo ↓</a><button class="play" id="watch"><span>▶</span> Watch Omar · 0:46</button></div></div>
+<svg class="art" viewBox="0 0 560 510" aria-hidden="true">
+<defs><pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1" fill="#777"/></pattern><pattern id="stripe" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><path stroke="#55291b" stroke-width="2" d="M0 0V7"/></pattern></defs>
+<rect y="18" width="560" height="462" fill="url(#grid)" opacity=".6"/>
+<g class="float">
+<circle cx="285" cy="249" r="201" fill="#ff6836"/><circle cx="285" cy="249" r="201" fill="url(#stripe)" opacity=".42"/>
+<g stroke="#121312" stroke-width="4" stroke-linejoin="round">
+<g transform="rotate(17 300 255)"><rect x="180" y="83" width="259" height="345" rx="12" fill="#96968a"/></g>
+<g transform="rotate(5 300 255)"><rect x="159" y="74" width="266" height="345" rx="12" fill="#d5d1bf"/></g>
+<g transform="rotate(-9 270 240)"><path fill="#161716" d="M148 79H365L420 135V424H148Z"/><path fill="#fffbed" d="M139 68H356L411 123V413H139Z"/><path fill="#f2ac79" d="M356 69V123H411Z"/>
+<text x="167" y="119" font-family="monospace" font-size="14" stroke="none" letter-spacing="2">DRAFT / 03</text>
+<path d="M168 142H379" stroke-width="2"/><path d="M169 177H293M169 212H379M169 233H348M169 254H365" fill="none" stroke-width="8" stroke-linecap="round"/>
+<path d="M160 282H383V316H160Z" stroke="none" fill="#ffb384"/><path d="M170 299H330M170 342H280" stroke-linecap="round" stroke-width="8"/><path stroke="#f54f18" d="M346 282V316"/>
+</g></g>
+<path d="M91 232C-43 333 116 383 325 338S602 205 470 196" fill="none" stroke="#141514" stroke-width="12"/><path d="M91 232C-43 333 116 383 325 338S602 205 470 196" fill="none" stroke="#fffbed" stroke-width="4"/>
+<g transform="translate(105 333) rotate(-12)"><circle r="63" fill="#141514"/><circle cy="-7" r="61" fill="#ff6836" stroke="#141514" stroke-width="4"/><path fill="#161716" d="M-40 -7L-4 -35V21ZM-4 -7L32 -35V21Z"/></g>
+<path d="M458 33Q458 78 414 78Q458 78 458 123Q458 78 502 78Q458 78 458 33M486 353Q486 381 457 381Q486 381 486 409Q486 381 515 381Q486 381 486 353" fill="#fffbef"/>
+</g></svg></div></header>
+<dialog id="film" aria-label="Omar’s application"><form method="dialog"><button>Close ×</button></form><video controls playsinline preload="none" poster="poster.jpg" src="omar.mp4"><track kind="captions" srclang="en" label="English" src="omar.vtt"></video><small>Illustrative product simulation</small></dialog>
+<main><section class="light" id="demo"><div class="wrap split"><div><span class="tag">01 / Interactive demo</span><h2>One refresh.<br>One second chance.</h2><p>Try losing a cover letter on purpose.</p><ol class="steps"><li>Edit the sample answer or keep it.</li><li>Simulate a refresh to clear the field.</li><li>Compare the saved text and restore it.</li></ol><p class="fine">This simulation keeps one draft in this tab’s memory. A real reload clears it. Use fictional text only.</p></div>
+<div class="box"><div class="row"><small>Application · Omar</small><button id="reset">Reset ↺</button></div><br><label for="draft"><strong>Why this role?</strong></label><textarea id="draft" maxlength="1600" autocomplete="off" spellcheck="false">I want to build tools that give people time back. On my last project, I turned a ten-step application into a single page.</textarea>
+<div id="compare" hidden><small>Before refresh · saved draft</small><div id="preview"></div></div>
+<button class="btn dark" id="action">Simulate refresh ↻</button><p class="muted" id="status" role="status">Your sample is ready. No extension required.</p></div></div></section>
+<section id="privacy"><div class="wrap split"><div><span class="tag">02 / Privacy & storage</span><h2>Your drafts stay<br><em>on your device.</em></h2><p>Capture starts off. Enable it only on sites you trust. No account, analytics or cloud sync.</p></div><div>
+<details><summary>What gets saved?</summary><p>Draft text, field identifiers, fingerprints, edit order and individual timestamps are encrypted with AES-GCM. Each site’s key stays in the same browser profile. Someone with profile access may read drafts. Site origins, SHA-256 page hashes and last-write times are stored unencrypted. Page hashes can be guessed.</p></details>
+<details><summary>Why does it need site access?</summary><p>LazyRewind uses activeTab to identify your site and scripting with optional site access to record supported edits after refresh. It checks the exact origin, including the port, even when Chrome grants wider access. Storage signals settings changes and alarms trigger hourly cleanup. Private browsing is disabled.</p></details>
+<details><summary>How do I pause or delete history?</summary><p>Pause stops new saves. In Privacy &amp; storage, delete one site or all drafts and disable saving. Revoke access separately in your browser. Backups may retain copies. Choose 1, 3 or 7 days in Tools. Expired versions are removed on access and during hourly cleanup while the browser runs.</p></details>
+<details><summary>What should I avoid?</summary><p>Filters can miss sensitive text. Avoid shared profiles, private messages, passwords, login pages, health and financial information. Use non-sensitive drafts only. Websites can read text restored into their fields.</p></details></div></div></section>
+<section class="light" id="install"><div class="wrap section"><span class="tag">03 / Desktop beta</span><h2>Get LazyRewind.</h2>
+<p>Choose your desktop browser. Store links will appear here when available.</p>
+<div class="store"><strong>Firefox</strong><span>Submitted for review</span></div>
+<div class="store"><strong>Microsoft Edge</strong><span>Coming soon</span></div>
+<div class="store"><strong>Chrome</strong><a href="LazyRewind-V1-Chromium.zip" download>Download ZIP ↓</a></div>
+<details><summary>Install manually in Chrome</summary><p>This developer beta requires manual installation and manual updates. Use a separate desktop testing profile. Review the <a href="https://github.com/azizrepo777/LazyRewind">source code</a> before installing.</p><ol class="steps"><li>Download and extract the Chromium ZIP. Keep the folder.</li><li>Open <code>chrome://extensions</code> and enable Developer mode.</li><li>Click Load unpacked and select the folder containing manifest.json.</li><li>Pin LazyRewind. On a test page, select Enable capture and approve site access. Try fictional text first.</li></ol></details></div></section>
+<section id="faq"><div class="wrap section"><span class="tag">04 / FAQ</span><h2>Before you rewind.</h2>
+<details><summary>Can I recover text I lost yesterday?</summary><p>Only if capture was already enabled and the draft was saved before the loss. Open the same page, select a version in History, review the difference and choose Restore field.</p></details>
+<details><summary>Does every editor work?</summary><p>Start with standard text fields and text areas. Complex editors and pages that manage their own state may behave differently. Browser address bars are outside the extension’s scope.</p></details>
+<details><summary>How much history fits?</summary><p>Up to 100 revisions per exact URL, 20 pages per profile and 16,000 UTF-16 units per draft. When all 20 slots are full, clear old history to save new pages.</p></details>
+<details><summary>How can I report a problem?</summary><p><a href="https://github.com/azizrepo777/LazyRewind/issues">Open a GitHub issue</a> with your browser version and steps to reproduce using fictional data. Leave out private drafts and personal details.</p></details></div></section></main>
+<footer class="wrap"><a class="brand" href="#top"><i></i>LazyRewind</a><a href="https://github.com/azizrepo777">by lazy.dev ↗</a><a href="#privacy">Privacy</a><a href="https://github.com/azizrepo777/LazyRewind">GitHub ↗</a></footer>
+<script>
+const el=id=>document.getElementById(id),field=el('draft'),btn=el('action'),statusText=el('status'),comparison=el('compare'),preview=el('preview'),film=el('film'),video=film.querySelector('video');
+function ready(message){comparison.hidden=true;preview.textContent='';field.readOnly=false;btn.textContent='Simulate refresh ↻';statusText.textContent=message}
+btn.onclick=()=>{
+ if(comparison.hidden){
+ if(!field.value.trim()){statusText.textContent='Add a sample answer first.';field.focus();return}
+ preview.textContent=field.value;field.value='';field.readOnly=true;comparison.hidden=false;btn.textContent='Restore field ⏪';statusText.textContent='After refresh the field is empty. Review the saved draft above.'}
+ else{field.value=preview.textContent;ready('Restored. Your original answer is back.');field.focus()}
+};
+el('reset').onclick=()=>{field.value=field.defaultValue;ready('Sample reset.')};
+el('watch').onclick=()=>{film.showModal();video.play().catch(()=>{})};film.onclose=()=>video.pause();
+</script></body></html>
