@@ -1,0 +1,276 @@
+@import "tailwindcss";
+:root {
+  color-scheme: dark;
+  --bg: #09090f;
+  --surface: #181824;
+  --edge: #2d2d3a;
+  --mute: #b7b7c4;
+  --accent: #2dd4bf;
+  color: #f4f4f5;
+}
+@media (prefers-color-scheme: light) {
+  :root {
+    color-scheme: light;
+    --bg: #fafaff;
+    --surface: white;
+    --edge: #d8d8ea;
+    --mute: #545463;
+    --accent: #08655d;
+    color: #181824;
+  }
+}
+body {
+  width: 375px;
+  background: var(--bg);
+  font: 14px/1.5 system-ui;
+}
+section,
+button,
+pre {
+  background: var(--surface);
+  border: 1px solid var(--edge);
+  padding: 12px;
+  border-radius: 12px;
+  margin-top: 10px;
+}
+button,
+h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+button {
+  width: 100%;
+  cursor: pointer;
+  justify-content: center;
+}
+button:hover,
+:focus-visible {
+  outline: 2px solid #a78bfa;
+}
+button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.primary {
+  background: #6732da;
+  color: white;
+}
+h2,
+details,
+footer,
+section {
+  margin-top: 16px;
+}
+small,
+footer,
+p,
+summary {
+  color: var(--mute);
+  font-size: 12px;
+}
+summary {
+  cursor: pointer;
+}
+p,
+pre,
+[role="status"] {
+  margin-top: 8px;
+}
+pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 80px;
+  overflow: auto;
+}
+.live {
+  color: var(--accent);
+  white-space: nowrap;
+}
+pre.live,
+[role="status"] {
+  white-space: pre-wrap;
+}
+svg {
+  width: 16px;
+  height: 16px;
+}
+button.version {
+  display: block;
+}
+.version .truncate {
+  font-weight: 400;
+  color: var(--mute);
+  margin-top: 2px;
+}
+input {
+  margin-top: 10px;
+  padding: 8px 12px;
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+  width: 100%;
+}
+del {
+  background: #ef444433;
+}
+ins {
+  background: #2dd4bf33;
+}
+button.version {
+  padding: 8px 10px;
+  margin-top: 6px;
+}
+.version b.truncate {
+  color: inherit;
+  font-weight: 600;
+}
+fieldset {
+  min-inline-size: 0;
+}
+header,
+.actions,
+nav,
+.versionrow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+header {
+  gap: 10px;
+}
+.shortcut,
+.mini {
+  padding: 7px;
+  min-width: 34px;
+  width: auto;
+  margin-left: auto;
+  flex-shrink: 0;
+  color: var(--mute);
+}
+.shortcut {
+  margin-top: 0;
+}
+.origin {
+  padding: 10px 12px;
+  margin-top: 12px;
+}
+.actions button {
+  font-size: 12px;
+  flex: 1;
+  padding: 8px 4px;
+  gap: 4px;
+  border-radius: 9px;
+}
+.actions button:last-child {
+  flex: 1.65;
+}
+nav {
+  margin: 12px 0;
+  border-bottom: 1px solid var(--edge);
+  gap: 1px;
+}
+nav button {
+  font-size: 12px;
+  width: auto;
+  flex: 1;
+  padding: 9px 4px;
+  border: 0;
+  border-radius: 0;
+  margin: 0;
+  background: none;
+  color: var(--mute);
+  border-bottom: 2px solid transparent;
+}
+nav button[aria-pressed="true"] {
+  color: inherit;
+  border-color: #8b5cf6;
+}
+.versionrow .version {
+  flex: 1;
+  min-width: 0;
+}
+.versionrow {
+  align-items: stretch;
+}
+.versionrow .mini {
+  margin-top: 6px;
+}
+.review h2,
+section h2:first-child {
+  margin-top: 2px;
+}
+.review {
+  margin-top: 10px;
+}
+.change {
+  margin-top: 10px;
+  border-top: 1px solid var(--edge);
+  padding-top: 8px;
+}
+.change small {
+  display: block;
+  margin-top: 6px;
+}
+.change pre {
+  font:
+    13px/1.45 ui-monospace,
+    monospace;
+  border-radius: 8px;
+  margin-top: 3px;
+  padding: 9px;
+  max-height: 116px;
+  background: var(--bg);
+}
+[role="status"] {
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+[role="status"]:empty {
+  display: none;
+}
+label,
+select {
+  display: block;
+  width: 100%;
+  margin-top: 9px;
+}
+select {
+  border: 1px solid var(--edge);
+  background: var(--bg);
+  padding: 8px;
+  border-radius: 10px;
+}
+dialog {
+  background: var(--bg);
+  color: inherit;
+  max-height: 90vh;
+  width: 340px;
+  border: 1px solid var(--edge);
+  border-radius: 16px;
+  padding: 16px;
+  margin: auto;
+}
+dialog::backdrop {
+  background: #09090fb0;
+}
+dialog button.active {
+  border-color: #a78bfa;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .review,
+  dialog[open] {
+    animation: enter 0.2s ease-out;
+  }
+  button {
+    transition:
+      background 0.15s,
+      outline-color 0.15s;
+  }
+}
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}

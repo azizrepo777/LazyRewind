@@ -1,0 +1,12 @@
+{
+  "name": "@lazy/core",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./index.ts",
+    "./vault": "./vault.ts"
+  },
+  "dependencies": {
+    "zod": "^4"
+  }
+}

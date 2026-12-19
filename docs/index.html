@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  /><title>LazyRewind • Draft recovery</title>
+  <style>
+    body {
+      background: #10222b;
+      color: #fff8ed;
+      font: 18px/1.6 system-ui;
+      margin: 5% auto;
+      padding: 0 6%;
+      max-width: 960px;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px solid #496069;
+      padding-bottom: 20px;
+    }
+    a,
+    b {
+      color: #ffb481;
+    }
+    h1 {
+      font-size: clamp(42px, 7vw, 82px);
+      line-height: 1;
+      letter-spacing: -0.05em;
+    }
+    p {
+      max-width: 640px;
+    }
+    img {
+      width: 100%;
+      border-radius: 16px;
+      margin: 24px 0;
+    }
+    details {
+      padding: 18px 0;
+      border-top: 1px solid #496069;
+    }
+    summary {
+      cursor: pointer;
+      font-weight: bold;
+    }
+    pre {
+      white-space: pre-wrap;
+      font: inherit;
+    }
+  </style>
+  <header><strong>◀◀ LazyRewind</strong><a href="#privacy">Privacy</a></header>
+  <h1>Lost a paragraph?<br /><b>Get it back.</b></h1>
+  <p>
+    LazyRewind saves draft versions on sites you enable. Find an earlier answer
+    in Time Machine, preview the difference and restore one field while keeping
+    the rest of your work.
+  </p>
+  <b>V1 desktop beta · Store links coming soon</b>
+  <img
+    src="cover.png"
+    alt="LazyRewind preview and field recovery on a sample form"
+  />
+  <details>
+    <summary>What can I try?</summary>
+    <p>
+      Enable capture on a test form and type a fictional answer. Reload, open
+      History, select your draft and choose Restore field. Try a second version
+      and compare the two.
+    </p>
+  </details>
+  <details>
+    <summary>What are the limits?</summary>
+    <p>
+      Only previously saved edits in supported fields can be recovered. Complex
+      editors may not work. History holds up to 20 pages. Clear old pages to
+      make room. Avoid sensitive or shared sites.
+    </p>
+  </details>
+  <h2 id="privacy">Privacy & storage</h2>
+  <pre>
+Capture starts off. The action uses activeTab to identify the current site. Scripting and a requested host grant allow capture after refresh. Chrome grants host patterns across ports. The separate IndexedDB allowlist requires an exact origin. Incognito is disabled. The storage permission carries a random policy-change signal. Alarms schedule hourly cleanup.
+
+The profile holds origins, SHA-256 page digests, and last-write times in plaintext. Field IDs, metadata fingerprints, edit text, order and individual timestamps are encrypted using per-origin AES-GCM keys in the same profile. Profile access can expose all drafts. Digests can be guessed. No telemetry, external AI, account, export, sync or application server. A website can observe text placed in its fields.
+
+Use only non-sensitive test drafts. Filters are fallible. Avoid shared accounts, private sites, passwords, health, financial or login information. Pause stops saving. Privacy &amp; storage can delete one origin or all history and disable saving. Separately revoke site access in browser extension settings. Deletion does not guarantee forensic erasure or removal from profile backups.
+
+Versions expire after one, three or seven days (selected in Tools) on read and during hourly cleanup while the browser runs. Up to 100 revisions per exact URL, 20 page records per profile, 16,000 UTF-16 units per draft. A full page budget blocks new pages. Passphrase locking remains planned. </pre>
+  <footer>LazyRewind by lazy.dev</footer>
+</html>

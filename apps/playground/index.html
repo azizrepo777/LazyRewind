@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><title>LazyRewind · Recovery lab</title>
+  <style>
+    body {
+      margin: 6vh auto;
+      width: min(90%, 640px);
+      background: #09090f;
+      color: #f4f4f5;
+      font: 16px/1.6 system-ui;
+    }
+    header {
+      color: #a78bfa;
+      letter-spacing: 0.14em;
+    }
+    section {
+      padding: 26px;
+      background: #181824;
+      border: 1px solid #2d2d3a;
+      border-radius: 18px;
+      margin: 24px 0;
+    }
+    input,
+    textarea {
+      box-sizing: border-box;
+      display: block;
+      width: 100%;
+      padding: 14px;
+      margin: 8px 0 18px;
+      background: #09090f;
+      border: 1px solid #424256;
+      color: white;
+      font: inherit;
+      border-radius: 8px;
+    }
+    button {
+      cursor: pointer;
+      background: #703ce0;
+      padding: 12px;
+      color: white;
+      border: none;
+      border-radius: 10px;
+    }
+    p {
+      color: #babac9;
+    }
+  </style>
+  <header>LAZYREWIND / RECOVERY LAB</header>
+  <h1>Apply for a design role</h1>
+  <p>
+    Simulation only. Enable capture, write a draft, wait a second and refresh.
+    Open the extension to preview your saved text.
+  </p>
+  <section>
+    <label>Project title<input id="title" /></label
+    ><label>Cover letter<textarea rows="6" id="letter"></textarea></label
+    ><button id="add">Add another project</button>
+  </section>
+  <details>
+    <summary>Privacy checks · dummy values only</summary>
+    <label>Password<input id="password" type="password" /></label
+    ><label>One-time code<input id="otp" autocomplete="one-time-code" /></label
+    ><label>Card number<input id="card" /></label
+    ><input type="hidden" id="hidden" />
+  </details>
+  <script>
+    document.querySelector("#add").onclick = (e) => {
+      const input = document.createElement("input");
+      input.id = "project";
+      input.placeholder = "Project description";
+      e.target.replaceWith(input);
+    };
+  </script>
+</html>
